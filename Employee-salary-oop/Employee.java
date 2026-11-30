@@ -1,0 +1,46 @@
+public class Employee{
+    public String name;
+    public double salary;
+    public int workHours, hireYear;
+
+    Employee(int hireYear, int workHours, double salary, String name) {
+        this.name = name;
+        this.salary = salary;
+        this.workHours = workHours;
+        this.hireYear  = hireYear;
+    }
+    public double  tax(){
+        if(this.salary >= 1000){
+            return salary * 0.03;
+        }else{
+        return 0.0;
+        }
+        
+    }
+
+    public  double bonus(){
+        int exstraHours = this.workHours - 40;
+        if (exstraHours > 0 ) {
+            return 30 * exstraHours;
+        }
+        return 0.0;
+    }
+    public double incrase(){
+        int year = 2020 - this.hireYear;
+        if (year  < 10 ) {
+            return salary * 0.05;
+        }else if(year >= 10 && year <= 20){
+            return  salary * 0.10;
+        }else{
+            return salary * 0.15;
+        }
+    }
+    public void toString(Employee emp){
+        System.out.println("Tax : " + emp.tax());
+        System.out.println("Bonus : " + emp.bonus());
+        System.out.println("Incrase Salary : " + emp.incrase());
+        double totalSalary = emp.salary - emp.tax() + emp.bonus();
+        System.out.println("Total Salary with tax and bonus : " + totalSalary);
+        System.out.println("Total Salary with the raise of salary : " + (emp.salary + emp.incrase()));
+    }
+}
